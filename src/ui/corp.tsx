@@ -10,6 +10,7 @@
  * service pages (pricing, download, the legal pages) open on a shorter block of the same kind.
  * Everything is painted once; nothing here moves.
  */
+import { DOWNLOADS_ON } from '../downloads';
 import type { ReactNode } from 'react';
 import { LinkButton, MeridianMark, More, ProductMark, Sym, type ProductKey } from './kit';
 import { PlatformMark, SHOTS_V, useMyPlatform, type HeroLight, type Item } from './system';
@@ -254,12 +255,13 @@ export function Feature({ icon, title, body, action, visual }: { icon?: string; 
  */
 export function GetCards({ anchor, web }: { anchor: string; web?: { href: string; host: string } }) {
   const mine = useMyPlatform();
-  const cards = [
+  const cards = !DOWNLOADS_ON ? [] : [
     { key: 'windows', mark: 'windows' as const, name: 'Windows', note: 'Intel and AMD PCs, Windows 10 and 11', mine: mine?.mark === 'windows' },
     { key: 'arm', mark: 'chip' as const, name: 'Windows on ARM', note: 'Snapdragon PCs, Windows 11', mine: mine?.mark === 'chip' },
   ];
+  if (!cards.length && !web) return null;
   return (
-    <ul className={`cc cc-${web ? 3 : 2} cg`}>
+    <ul className={`cc cc-${Math.max(2, cards.length + (web ? 1 : 0))} cg`}>
       {cards.map((c) => (
         <li key={c.key} className={c.mine ? 'cc-card cg-mine' : 'cc-card'}>
           <div className="cc-copy">

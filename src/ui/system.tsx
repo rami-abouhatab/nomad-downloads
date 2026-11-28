@@ -13,6 +13,7 @@
  * privacy page in dark tiles), and the hero's light, which takes each
  * product's own colours.
  */
+import { DOWNLOADS_ON } from '../downloads';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { checkout, type ProductId } from '../data';
 import { Checks, LinkButton, MeridianMark, More, ProductMark, Rich, Sym, type ProductKey } from './kit';
@@ -643,6 +644,7 @@ export function useMyPlatform() {
  */
 export function Platforms({ anchor }: { anchor?: string }) {
   const mine = useMyPlatform();
+  if (!DOWNLOADS_ON) return null;
   return (
     <ul className="where-list sys-platforms" aria-label="Available on">
       {PLATFORMS.map((x) => (

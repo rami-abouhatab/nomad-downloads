@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { LinkButton, More } from '../ui/kit';
 import { Rows, CorpHero, CorpMeridian, GetCards, Section } from '../ui/corp';
@@ -105,6 +106,7 @@ export default function PolarisPage() {
           />
         </Section>
 
+        {DOWNLOADS_ON && (<>
         <Section
           id="get-title"
           label="Download"
@@ -114,6 +116,7 @@ export default function PolarisPage() {
         >
           <GetCards anchor="polaris" />
         </Section>
+        </>)}
 
         <CorpMeridian
           id="meridian-title"

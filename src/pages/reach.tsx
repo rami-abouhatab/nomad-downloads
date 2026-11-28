@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { LinkButton, More } from '../ui/kit';
 import { FAQ, PlanPair } from '../ui/system';
@@ -123,9 +124,9 @@ export default function ReachPage() {
 
         <Section
           id="get-title"
-          label="Download"
+          label={DOWNLOADS_ON ? 'Download' : 'On the web'}
           title="Get Reach."
-          lede="Install it on Windows, or use it in any browser."
+          lede={DOWNLOADS_ON ? 'Install it on Windows, or use it in any browser.' : 'Use it in any browser.'}
           aside={<More href="/download">All downloads</More>}
         >
           <GetCards anchor="reach" web={{ href: 'https://reach.nomad.ax', host: 'reach.nomad.ax' }} />

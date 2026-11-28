@@ -11,6 +11,7 @@
  * two rules for `a.nm-btn` and nothing else. (Hand-off: nomad-design's
  * Button could take `href` and render the anchor itself.)
  */
+import { dead } from '../downloads';
 import type { CSSProperties, ReactNode } from 'react';
 import '@nd/controls/button.css';
 import { Sym } from '@nd/symbols';
@@ -42,6 +43,7 @@ export function LinkButton({
   'aria-label'?: string;
   'aria-describedby'?: string;
 }) {
+  if (dead(href)) return null;
   return (
     <a
       {...rest}
@@ -149,6 +151,7 @@ export function MeridianMark({ height = 64, className }: { height?: number; clas
 
 /** Apple's "Learn more ›": a quiet link whose chevron is the affordance. */
 export function More({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  if (dead(href)) return null;
   return (
     <a className={className ? `more ${className}` : 'more'} href={href}>
       <span>{children}</span>

@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { LinkButton, More } from '../ui/kit';
 import { PriceText, usePeriod } from '../ui/period';
@@ -116,9 +117,11 @@ export default function OfficePage() {
           />
         </Section>
 
+        {DOWNLOADS_ON && (<>
         <Section id="get-title" label="Download" title="Get Nomad Office." lede="One installer puts Folio, Grids, Expo and Markup on your computer." aside={<More href="/download">All downloads</More>}>
           <GetCards anchor="office" />
         </Section>
+        </>)}
 
         <CorpMeridian
           id="meridian-title"

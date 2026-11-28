@@ -9,6 +9,7 @@
  * global bar is the one that sticks. Both are `position: sticky`, so nothing
  * here listens to scroll.
  */
+import { dead } from '../downloads';
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useSmoothScroll } from './smooth';
 import { Button } from '@nd/controls/Button';
@@ -99,7 +100,7 @@ function GlobalNav({ page, sticky }: { page: PageId; sticky: boolean }) {
         <Brand />
         <nav className="gnav-links" aria-label="Main">
           <ul>
-            {all.map((l) => (
+            {all.filter((l) => !dead(l.href)).map((l) => (
               <li key={l.id}>
                 <a href={l.href} aria-current={l.id === page ? 'page' : undefined}>
                   {l.label}
@@ -143,7 +144,7 @@ function GlobalNav({ page, sticky }: { page: PageId; sticky: boolean }) {
             ))}
           </ul>
           <ul className="gnav-panel-more" style={{ '--i': PRODUCTS.length } as CSSProperties}>
-            {MORE.map((l) => (
+            {MORE.filter((l) => !dead(l.href)).map((l) => (
               <li key={l.id}>
                 <a href={l.href} aria-current={l.id === page ? 'page' : undefined} onClick={() => setOpen(false)}>
                   {l.label}
@@ -175,7 +176,9 @@ export type LocalNavProps = {
  * scrolled. An IntersectionObserver on a marker just above the bar decides when, and it sets a
  * class directly: no scroll listener and no React render on the way.
  */
-function LocalNav({ name, links, cta, tone }: LocalNavProps) {
+function LocalNav({ name, links: every, cta: verb, tone }: LocalNavProps) {
+  const links = every.filter((l) => !dead(l.href));
+  const cta = verb && dead(verb.href) ? undefined : verb;
   const shown = cta ? links.filter((l) => l.href !== cta.href && l.label !== cta.label) : links;
   const nav = useRef<HTMLElement>(null);
   const marker = useRef<HTMLDivElement>(null);
@@ -316,7 +319,7 @@ function Footer({ page }: { page: PageId }) {
               <section key={c.title} className="foot-col" aria-label={c.title}>
                 <h2>{c.title}</h2>
                 <ul>
-                  {c.links.map((l) => (
+                  {c.links.filter((l) => !dead(l.href)).map((l) => (
                     <li key={l.label}>
                       <a href={l.href}>{l.label}</a>
                     </li>

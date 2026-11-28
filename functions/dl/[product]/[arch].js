@@ -10,7 +10,11 @@
 import { normaliseArch, notFound, productSlug, serveBuild } from '../../_lib/releases.js';
 import { rpc } from '../../_lib/platform.js';
 
+/* Installers are not offered for now (Rami, 2026-11-28; src/downloads.ts): the link goes home. */
+const DOWNLOADS_ON = false;
+
 export async function onRequestGet({ params, request, waitUntil }) {
+  if (!DOWNLOADS_ON) return Response.redirect(new URL('/', request.url).toString(), 302);
   const slug = productSlug(params.product);
   const arch = normaliseArch(params.arch);
   if (!slug || !arch) return notFound('Unknown build.');

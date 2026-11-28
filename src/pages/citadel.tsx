@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { LinkButton, More } from '../ui/kit';
 import { FAQ, PlanPair } from '../ui/system';
@@ -125,9 +126,11 @@ export default function CitadelPage() {
           />
         </Section>
 
+        {DOWNLOADS_ON && (<>
         <Section id="get-title" label="Download" title="Get Citadel." lede="Free, with your Nomad account." aside={<More href="/download">All downloads</More>}>
           <GetCards anchor="citadel" />
         </Section>
+        </>)}
 
         <CorpMeridian
           id="meridian-title"

@@ -8,3 +8,8 @@
 /desk https://desk.nomad.ax/ 301
 /desk/ https://desk.nomad.ax/ 301
 /desk/* https://desk.nomad.ax/:splat 301
+
+# Installers are not offered for now (Rami, 2026-11-28; src/downloads.ts): the download page goes home.
+/download / 302
+/download.html / 302
+/download/ / 302

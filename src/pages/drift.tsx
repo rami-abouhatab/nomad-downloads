@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { LinkButton, More, Sym } from '../ui/kit';
 import { PeriodSwitch, PriceText, usePeriod } from '../ui/period';
@@ -121,9 +122,9 @@ export default function DriftPage() {
 
         <Section
           id="get-title"
-          label="Download"
+          label={DOWNLOADS_ON ? 'Download' : 'On the web'}
           title="Get Drift."
-          lede="Send from any browser. The Drift app adds sending to your own devices."
+          lede={DOWNLOADS_ON ? 'Send from any browser. The Drift app adds sending to your own devices.' : 'Send from any browser.'}
           aside={<More href="/download">All downloads</More>}
         >
           <GetCards anchor="drift" web={{ href: DRIFT_WEB, host: 'drift.nomad.ax' }} />

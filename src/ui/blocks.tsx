@@ -3,6 +3,7 @@
  * product shot, a feature grid, the plan cards, the comparison table and the
  * questions. One implementation each, so /ax and /pricing cannot drift apart.
  */
+import { dead } from '../downloads';
 import type { ReactNode } from 'react';
 import { buyFor, useHeld } from './held';
 import { ProBadge } from '@nd/controls/ProBadge';
@@ -223,7 +224,7 @@ export function PlanCard({ plan, cta, short = false }: { plan: Plan; cta?: strin
       ) : null}
       {plan.free ? (
         <p className="plan-free">
-          Free: <b>{plan.free.name}</b>, {plan.free.what}. <a href={plan.free.href}>{plan.free.verb}</a>
+          Free: <b>{plan.free.name}</b>, {plan.free.what}. {dead(plan.free.href) ? null : <a href={plan.free.href}>{plan.free.verb}</a>}
         </p>
       ) : null}
     </article>

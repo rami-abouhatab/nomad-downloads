@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { useEffect, useState } from 'react';
 import { Segment } from '@nd/controls/Segment';
 import { Layout } from '../ui/Layout';
@@ -111,7 +112,7 @@ export default function PricingPage() {
             </div>
             <div className="shelf-notes">
               <p id="polaris">
-                <b>Free from Nomad.</b> Polaris Browser, and the free Reach, Drift and Citadel, need only a Nomad account. <a href="/download">Download</a>
+                <b>Free from Nomad.</b> Polaris Browser, and the free Reach, Drift and Citadel, need only a Nomad account.{DOWNLOADS_ON ? <> <a href="/download">Download</a></> : null}
               </p>
               <p>
                 <b>Already on MeridianOS?</b> Meridian Pro and Ultra include Nomad Office and Reach, Drift and Citadel Premium on the desktop. On Starter, an app's Premium bought here works on your desktop too.{' '}

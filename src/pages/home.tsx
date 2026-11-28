@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { HeroFilm } from '../ui/HeroFilm';
 import { LinkButton, MeridianLockup, More, Sym } from '../ui/kit';
@@ -137,6 +138,7 @@ export default function HomePage() {
         {/* Where it runs (Rami, 2026-10-09): microsoft.com's shape for it. No
             block behind it; the promise on the left, the platforms on the right
             as a ruled list, each with its own mark and its own download. */}
+        {DOWNLOADS_ON && (
         <section className="where" aria-labelledby="everywhere-title">
           <div className="wrap where-inner">
             <div className="where-copy">
@@ -162,6 +164,7 @@ export default function HomePage() {
             </ul>
           </div>
         </section>
+        )}
 
         {/* The questions, last before the privacy line: the site's own
             disclosure list (.qa, as on /ax), in one centred column like the

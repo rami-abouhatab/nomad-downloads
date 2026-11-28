@@ -1,3 +1,4 @@
+import { dead } from '../downloads';
 import { checkout } from '../data';
 
 /* The home page's Nomad Suite section (back on the page 2026-10-10, after
@@ -110,7 +111,7 @@ export function AppCards() {
           <p className="app-links">
             {/* Office's four apps share one purchase, offered once under the
                 cards (Rami, 2026-10-10: no link twice on the page). */}
-            {a.office ? null : <a href={a.action.href}>{a.action.label}</a>}
+            {a.office || dead(a.action.href) ? null : <a href={a.action.href}>{a.action.label}</a>}
             <a href={a.learn}>Learn more</a>
           </p>
         </article>

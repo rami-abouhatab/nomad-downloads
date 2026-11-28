@@ -1,3 +1,4 @@
+import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
 import { PlanCard } from '../ui/blocks';
 import { More } from '../ui/kit';
@@ -167,10 +168,12 @@ export default function AxPage() {
           <div className="sys-foot sys-foot-blank" aria-hidden="true" />
         </Band>
 
-        <Band label="where-title">
-          <BandHead id="where-title" title="Runs on the computer you have." lede="Install it once, sign in, and your desktop is there." />
-          <Platforms anchor="meridian" />
-        </Band>
+        {DOWNLOADS_ON && (
+          <Band label="where-title">
+            <BandHead id="where-title" title="Runs on the computer you have." lede="Install it once, sign in, and your desktop is there." />
+            <Platforms anchor="meridian" />
+          </Band>
+        )}
 
         <FAQ items={QA} />
       </div>
