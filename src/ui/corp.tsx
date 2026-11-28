@@ -13,7 +13,7 @@
 import { DOWNLOADS_ON } from '../downloads';
 import type { ReactNode } from 'react';
 import { LinkButton, MeridianMark, More, ProductMark, Sym, type ProductKey } from './kit';
-import { PlatformMark, SHOTS_V, useMyPlatform, type HeroLight, type Item } from './system';
+import { PlatformMark, useMyPlatform, type HeroLight, type Item } from './system';
 
 /* ── The opening ────────────────────────────────────────────────────────── */
 
@@ -41,12 +41,16 @@ export function CorpHero({
   /** the laptop on the left, the words on the right */
   flip?: boolean;
 }) {
+  /* Rami, 2026-11-28: every product hero is the pricing hero in the product's own colour: short,
+     words only, no laptop; the app's icon small beside its name (Rami, 2026-11-28). `shot` and `flip` are kept for the pages that still pass them. */
+  void shot;
+  void flip;
   return (
-    <section className="ch" data-light={light} aria-labelledby="ph-title">
-      <div className={flip ? 'ch-block ch-laptop ch-flip' : 'ch-block ch-laptop'}>
+    <section className="ch ch-short" data-light={light} aria-labelledby="ph-title">
+      <div className="ch-block">
         <div className="ch-copy">
           <p className="ch-eyebrow">
-            <ProductMark product={light} size={28} />
+            <ProductMark product={light} size={24} />
             <span>{name}</span>
           </p>
           <h1 id="ph-title" className="ch-title">
@@ -56,10 +60,9 @@ export function CorpHero({
           {actions && <div className="ch-actions">{actions}</div>}
           {note && <p className="ch-note">{note}</p>}
         </div>
-        <LaptopShot {...shot} />
       </div>
       {facts && (
-        <ul className="ch-facts" aria-label={`${name} at a glance`}>
+        <ul className="ch-facts pl-facts" aria-label={`${name} at a glance`}>
           {facts.map((f, i) => (
             <li key={i}>
               <span className="ch-fact-value">{f.value}</span>
@@ -69,36 +72,6 @@ export function CorpHero({
         </ul>
       )}
     </section>
-  );
-}
-
-/**
- * The home hero's laptop with an app's own capture on its screen (Rami, 2026-10-25: "same laptop
- * but the screen of the app inside"). The capture sits exactly over the photo's screen, measured
- * from laptop-front.webp: 185,27 to 1829,969 of 2013x1043.
- */
-function LaptopShot({ name, alt }: { name: string; alt: string }) {
-  return (
-    <div className="ch-laptop-device">
-      <span className="film-device-shadow" aria-hidden="true" />
-      <img
-        className="film-device-img"
-        src="/assets/hero/laptop-front-1x.webp"
-        srcSet="/assets/hero/laptop-front-1x.webp 1006w, /assets/hero/laptop-front.webp 2013w"
-        sizes="(max-width: 880px) 92vw, 46vw"
-        alt=""
-        decoding="async"
-      />
-      <img
-        className="ch-laptop-screen"
-        src={`/assets/shots/products/${name}-1200.webp?v=${SHOTS_V}`}
-        srcSet={`/assets/shots/products/${name}-1200.webp?v=${SHOTS_V} 1200w, /assets/shots/products/${name}-2000.webp?v=${SHOTS_V} 2000w`}
-        sizes="(max-width: 880px) 76vw, 38vw"
-        alt={alt}
-        decoding="async"
-        fetchPriority="high"
-      />
-    </div>
   );
 }
 

@@ -1,9 +1,11 @@
 import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
+import { AppLedger } from '../ui/pricelist';
+import { PeriodSwitch } from '../ui/period';
 import { LinkButton, More } from '../ui/kit';
 import { PriceText, usePeriod } from '../ui/period';
 import { checkout } from '../data';
-import { FAQ, PlanSolo } from '../ui/system';
+import { FAQ } from '../ui/system';
 import { Rows, Cards, CorpHero, CorpMeridian, GetCards, Section } from '../ui/corp';
 
 /* Nomad Office, in the corporate system (Rami, 2026-10-18): the block with Folio beside the words,
@@ -88,6 +90,11 @@ export default function OfficePage() {
           <Rows
             items={[
               {
+                title: 'A page that stays out of your way.',
+                icon: 'document',
+                body: 'Folio writes letters, reports and notes on a clean page, with headings, lists and styles one click away, on your own computer.',
+              },
+              {
                 title: 'The numbers, and the formulas behind them.',
                 icon: 'grid',
                 body: 'Grids works the way the spreadsheets you know do, with the formulas you already use, on your own computer.',
@@ -106,15 +113,8 @@ export default function OfficePage() {
           />
         </Section>
 
-        <Section id="buy-title" anchor="buy" tone="mist" label="Pricing" title="One price, all four apps." lede="One subscription for Folio, Grids, Expo and Markup. Your files stay on your computer.">
-          <PlanSolo
-            product="office"
-            name="Nomad Office"
-            pitch="Documents, spreadsheets, presentations and PDFs."
-            cta="Buy Nomad Office"
-            lines={['Folio, Grids, Expo and Markup', 'Installed on your own computer', 'Signs in with your Nomad account']}
-            after={<More href="/download#office">Download Nomad Office</More>}
-          />
+        <Section id="buy-title" anchor="buy" tone="mist" label="Pricing" title="One price, all four apps." lede="One subscription for Folio, Grids, Expo and Markup. Your files stay on your computer." aside={<PeriodSwitch />}>
+          <AppLedger id="office" />
         </Section>
 
         {DOWNLOADS_ON && (<>

@@ -1,28 +1,14 @@
 import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
-import { LinkButton, More, Sym } from '../ui/kit';
-import { PeriodSwitch, PriceText, usePeriod } from '../ui/period';
-import { DRIFT_WEB, checkout } from '../data';
-import { Actions, MiniCompare } from '../ui/system';
+import { AppLedger } from '../ui/pricelist';
+import { LinkButton, More } from '../ui/kit';
+import { PeriodSwitch } from '../ui/period';
+import { DRIFT_WEB } from '../data';
 import { Rows, Cards, CorpHero, CorpMeridian, GetCards, Section } from '../ui/corp';
 
 /* Drift, in the corporate system (Rami, 2026-10-18): the block with the send panel beside the words,
    the facts, the three steps and what each end sees, sending to your own devices, free against
    Premium row by row, where to get it, and its place in MeridianOS. */
-
-function Choose() {
-  const period = usePeriod();
-  return (
-    <Actions>
-      <LinkButton href={DRIFT_WEB} variant="secondary" hero>
-        Send a file
-      </LinkButton>
-      <LinkButton href={checkout('drift:premium', period)} variant="primary" hero>
-        Buy Drift Premium
-      </LinkButton>
-    </Actions>
-  );
-}
 
 export default function DriftPage() {
   return (
@@ -106,18 +92,7 @@ export default function DriftPage() {
           lede="Drift is free in your browser. Premium sends bigger files for longer, and straight to your own devices."
           aside={<PeriodSwitch />}
         >
-          <MiniCompare
-            heads={['Drift', 'Drift Premium']}
-            rows={[
-              { label: 'Price', cells: ['Free', <PriceText key="p" product="drift:premium" />] },
-              { label: 'Per link', cells: ['2 GB', '10 GB'] },
-              { label: 'Links last', cells: ['1 day', '7 days'] },
-              { label: 'Send from your browser', cells: [<Sym key="a" name="check" size={18} />, <Sym key="b" name="check" size={18} />] },
-              { label: 'The Drift app for your PC', cells: ['—', <Sym key="c" name="check" size={18} />] },
-              { label: 'Send straight to your phone or another PC', cells: ['—', <Sym key="d" name="check" size={18} />] },
-            ]}
-          />
-          <Choose />
+          <AppLedger id="drift" />
         </Section>
 
         <Section

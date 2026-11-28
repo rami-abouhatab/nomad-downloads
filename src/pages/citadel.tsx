@@ -1,7 +1,9 @@
 import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
+import { AppLedger } from '../ui/pricelist';
+import { PeriodSwitch } from '../ui/period';
 import { LinkButton, More } from '../ui/kit';
-import { FAQ, PlanPair } from '../ui/system';
+import { FAQ } from '../ui/system';
 import { Rows, Cards, CorpHero, CorpMeridian, GetCards, Section } from '../ui/corp';
 
 /* Citadel (Rami, 2026-10-09; page 2026-10-10; corporate system 2026-10-18): the block with the PIN
@@ -106,24 +108,9 @@ export default function CitadelPage() {
           label="Plans"
           title="Citadel and Citadel Premium."
           lede="Your files stay yours whether you pay or not: no plan ever decides whether you can open what you locked."
-        >
-          <PlanPair
-            free={{
-              name: 'Citadel',
-              price: 'free',
-              pitch: 'Lock folders and files, encrypted.',
-              lines: ['Lock any **folder or file**', 'Real encryption, not hiding', 'One PIN for everything', 'Reset a forgotten PIN by email'],
-              action: { label: 'Download Citadel', href: '/download#citadel' },
-            }}
-            paid={{
-              name: 'Citadel Premium',
-              price: 'citadel:premium',
-              pitch: 'Lock your apps too. And unlock with a glance.',
-              lead: 'Everything in Citadel, plus',
-              lines: ['Lock any **app** behind your PIN', 'Unlock with **Windows Hello** or **Touch ID**', 'Auto-lock when you step away or your computer sleeps', '**Cloud locks** and a **50 GB** Vault'],
-              action: { label: 'Buy Citadel Premium', buy: 'citadel:premium' },
-            }}
-          />
+        
+          aside={<PeriodSwitch />}>
+          <AppLedger id="citadel" />
         </Section>
 
         {DOWNLOADS_ON && (<>

@@ -1,7 +1,9 @@
 import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
+import { AppLedger } from '../ui/pricelist';
+import { PeriodSwitch } from '../ui/period';
 import { LinkButton, More } from '../ui/kit';
-import { FAQ, PlanPair } from '../ui/system';
+import { FAQ } from '../ui/system';
 import { Rows, CorpHero, CorpMeridian, GetCards, Section } from '../ui/corp';
 
 /* Reach, in the corporate system (Rami, 2026-10-18): the block with the real app beside the words,
@@ -98,28 +100,9 @@ export default function ReachPage() {
           label="Plans"
           title="Choose your Reach."
           lede="Reach is free for everyone. Reach Premium is for people who meet a lot."
-        >
-          <PlanPair
-            free={{
-              name: 'Reach',
-              price: 'free',
-              pitch: 'Everything you need to keep in touch.',
-              lines: ['**Every mail account** you have, personal and work', 'Chat with anyone on Nomad', 'One-to-one voice and video calls', 'Meetings up to **40 minutes** and **10 people**', 'Events and people'],
-              action: { label: 'Download Reach', href: '/download#reach' },
-            }}
-            paid={{
-              name: 'Reach Premium',
-              price: 'reach:premium',
-              pitch: 'Longer, bigger meetings.',
-              lead: 'Everything in Reach, plus',
-              lines: [
-                'Meetings up to **4 hours** and **50 people**',
-                'Meeting recordings',
-                'Scheduled send and snooze',
-              ],
-              action: { label: 'Buy Reach Premium', buy: 'reach:premium' },
-            }}
-          />
+        
+          aside={<PeriodSwitch />}>
+          <AppLedger id="reach" />
         </Section>
 
         <Section

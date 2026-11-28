@@ -20,7 +20,7 @@ type AppCard = {
 
 const OFFICE_BUY = { label: 'Buy', href: checkout('office', 'yearly') };
 
-const APPS: AppCard[] = [
+export const APPS: AppCard[] = [
   {
     id: 'polaris',
     name: 'Polaris Browser',
@@ -94,7 +94,7 @@ const APPS: AppCard[] = [
 /* The row is microsoft.com's: no pictures (Rami, 2026-10-09). The scenes
    made for each app are kept in public/assets/shots/suite for the product
    pages. */
-const ICON_V = '20261018s';
+export const ICON_V = '20261018s';
 
 export function AppCards() {
   return (

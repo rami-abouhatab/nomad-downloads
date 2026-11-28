@@ -11,7 +11,6 @@
  */
 import { dead } from '../downloads';
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { useSmoothScroll } from './smooth';
 import { Button } from '@nd/controls/Button';
 import { CamelMark, LinkButton, Sym } from './kit';
 import { MANAGE_PLAN, SIGN_IN, SIGN_UP } from '../data';
@@ -437,9 +436,8 @@ function ToTop() {
 }
 
 export function Layout({ page, local, children }: { page: PageId; local?: LocalNavProps; children: ReactNode }) {
-  /* Every page scrolls as MeridianOS's does (Rami, 2026-10-18: "the website is very static"); the
-     MeridianOS page starts its own (ax.tsx), so it is left to that. */
-  useSmoothScroll(page !== 'ax');
+  /* Native scrolling everywhere but MeridianOS, which starts its own Lenis in ax.tsx (Rami,
+     2026-11-28: "remove the slow scrolling on all pages except meridian"). */
   return (
     <PeriodProvider>
       <a className="skip" href="#main">

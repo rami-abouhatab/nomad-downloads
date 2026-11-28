@@ -7643,3 +7643,282 @@ main .sys-cols li > svg {
 #which .cc-body {
   margin-inline: auto;
 }
+
+/* ── Pricing as a price list (2026-11-28) ───────────────────────────────────────────────────
+   Open columns on hairlines, storage as each plan's figure, the apps as a ledger. Classes are the
+   page's own, so the site-wide small-type rule leaves the figures their size on purpose. */
+.pl { max-width: none; margin: 0; }
+:root main .pl .pl-switch { display: flex; justify-content: center; margin-bottom: 28px; }
+:root main .pl .pl-switch .period-switch { margin: 0; }
+:root main .pl .pl-cols { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #d2d2d7; }
+:root main .pl .pl-col { position: relative; padding: 26px 32px 4px; display: flex; flex-direction: column; }
+:root main .pl .pl-col + .pl-col { border-left: 1px solid #e8e8ed; }
+:root main .pl .pl-col.lit::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: #1d1d1f; }
+:root main .pl .pl-note { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: #86868b; }
+:root main .pl .pl-col.lit .pl-note { color: #1d1d1f; }
+:root main .pl .pl-name { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; }
+:root main .pl .pl-pitch { margin: 4px 0 0; min-height: 3em; font-size: 14px; line-height: 1.5; color: #6e6e73; }
+:root main .pl .pl-figure {
+  margin: 20px 0 0; display: flex; flex-direction: column;
+  font-size: clamp(44px, 4.2vw, 60px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95;
+  color: #1d1d1f; font-variant-numeric: tabular-nums;
+}
+:root main .pl .pl-figure span { margin-top: 6px; font-size: 15px; font-weight: 500; letter-spacing: 0; color: #6e6e73; }
+:root main .pl .pl-price { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8e8ed; }
+:root main .pl .pl-amount { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.015em; color: #1d1d1f; font-variant-numeric: tabular-nums; }
+:root main .pl .pl-amount span { font-size: 15px; font-weight: 500; color: #6e6e73; letter-spacing: 0; }
+:root main .pl .pl-sub { margin: 4px 0 0; font-size: 13px; color: #86868b; }
+:root main .pl .pl-cta { margin-top: 14px; align-self: flex-start; }
+:root main .pl .pl-lead { margin: 22px 0 4px; font-size: 13px; font-weight: 600; color: #1d1d1f; }
+:root main .pl .pl-lines { list-style: none; margin: 0; padding: 0; }
+:root main .pl .pl-lines li { padding: 6px 0; border-top: 1px solid #f0f0f2; font-size: 13.5px; line-height: 1.4; color: #4a4d54; }
+:root main .pl .pl-lines b { color: #1d1d1f; font-weight: 600; }
+
+:root main .pl .pl-apps { margin-top: clamp(88px, 10vw, 140px); }
+:root main .pl .pl-apps-head { margin-bottom: 28px; }
+:root main .pl .pl-apps-title { margin: 0; font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: #1d1d1f; }
+:root main .pl .pl-apps-lede { margin: 12px 0 0; font-size: 17px; color: #6e6e73; }
+:root main .pl .pl-ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d2d2d7; }
+:root main .pl .pl-app {
+  display: grid; grid-template-columns: 48px 1fr 150px 120px; align-items: center; gap: 24px;
+  padding: 24px 0; border-bottom: 1px solid #e8e8ed;
+}
+:root main .pl .pl-app .icon { border-radius: 11px; }
+:root main .pl .pl-app-name { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; color: #1d1d1f; }
+:root main .pl .pl-app-what { margin: 2px 0 0; font-size: 15px; color: #4a4d54; }
+:root main .pl .pl-app-free { margin: 6px 0 0; font-size: 13px; color: #86868b; }
+:root main .pl .pl-app-free a { color: #0066cc; }
+:root main .pl .pl-app-price { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.015em; color: #1d1d1f; text-align: left; font-variant-numeric: tabular-nums; }
+:root main .pl .pl-app-price span { font-size: 14px; font-weight: 500; color: #86868b; letter-spacing: 0; }
+:root main .pl .pl-app-buy { justify-self: end; display: inline-flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 500; color: #0066cc; text-decoration: none; }
+:root main .pl .pl-app-buy:hover { text-decoration: underline; }
+
+:root main .pl .pl-foot { margin: 40px 0 0; max-width: none; text-align: left; font-size: 14px; line-height: 1.5; color: #86868b; }
+
+@media (max-width: 900px) {
+  :root main .pl .pl-cols { grid-template-columns: 1fr; border-top: 0; }
+  :root main .pl .pl-col { padding: 36px 0 12px; border-top: 1px solid #d2d2d7; }
+  :root main .pl .pl-col + .pl-col { border-left: 0; }
+  :root main .pl .pl-pitch { min-height: 0; }
+  :root main .pl .pl-app { grid-template-columns: 44px 1fr auto; row-gap: 8px; }
+  :root main .pl .pl-app-buy { grid-column: 2 / -1; justify-self: start; }
+}
+
+/* ══ Every corp page in the price-list language (Rami, 2026-11-28: "now do the same for the other
+   pages"): no grey panels, no centred stacks. Sections open on a left-set title; content sits on
+   hairlines in open columns and ledger rows; one figure per item set large. Static paint only. ══ */
+:root main .corp.corp { --pl-rule: #d2d2d7; --pl-hair: #e8e8ed; }
+
+/* Facts under the hero: four open columns, the figure large. */
+:root main .corp.corp .pl-facts { max-width: 1920px; padding: 0 var(--site-inset); margin: 0 auto; }
+:root main .corp.corp .pl-facts li { padding: 28px 28px 8px 0; border-bottom: 0; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .pl-facts li + li { padding-left: 28px; border-left: 1px solid var(--pl-hair); }
+:root main .corp.corp .ch .pl-facts .ch-fact-value { font-size: clamp(22px, 2vw, 30px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+:root main .corp.corp .ch .pl-facts .ch-fact-label { margin-top: 6px; font-size: 14px; color: #6e6e73; }
+
+/* Section heads: left, large, on the page's one column. */
+:root main .corp.corp .cs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; text-align: left; }
+:root main .corp.corp .cs-head-copy { max-width: 720px; margin: 0; text-align: left; align-items: flex-start; justify-items: start; }
+:root main .corp.corp .cs-label { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: #86868b; }
+:root main .corp.corp .cs-title { margin: 0; font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: #1d1d1f; }
+:root main .corp.corp .cs-lede { margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: #6e6e73; }
+:root main .corp.corp .cs-mist { background: #fff; }
+
+/* Cards → open columns on a hairline. Steps read as large numerals. */
+:root main .corp.corp .cc { gap: 0; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .cc-card { background: none; border-radius: 0; padding: 28px 28px 8px 0; box-shadow: none; }
+:root main .corp.corp .cc-card + .cc-card { padding-left: 28px; border-left: 1px solid var(--pl-hair); }
+:root main .corp.corp .cc-n { width: auto; height: auto; background: none; border-radius: 0; color: #1d1d1f; font-size: clamp(44px, 4vw, 60px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+:root main .corp.corp .cc-title { font-size: 19px; font-weight: 650; letter-spacing: -0.015em; color: #1d1d1f; }
+:root main .corp.corp .cc-body { font-size: 15px; line-height: 1.5; color: #4a4d54; }
+:root main .corp.corp .cc-visual { margin-top: 20px; border-radius: 12px; overflow: hidden; }
+
+/* Rows → a ledger: mark, title, what it does. */
+:root main .corp.corp .fr { display: block; max-width: none; margin: 0; text-align: left; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .fr-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: 28px; justify-items: stretch; padding: 28px 0; border-bottom: 1px solid var(--pl-hair); }
+:root main .corp.corp .fr-mark { margin: 0; place-items: start; color: #1d1d1f; }
+:root main .corp.corp .fr-mark svg { width: 28px; height: 28px; }
+:root main .corp.corp .fr-mark img { width: 48px; height: 48px; border-radius: 11px; }
+:root main .corp.corp .fr .fr-title { font-size: 19px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+:root main .corp.corp .fr-copy { justify-items: start; }
+:root main .corp.corp .fr .fr-body { max-width: none; font-size: 16px; color: #4a4d54; }
+
+/* Plans on a product page: the pricing columns. */
+:root main .corp.corp .sys-period { display: flex; justify-content: flex-start; margin: 0 0 28px; }
+:root main .corp.corp .sys-period .period-switch { margin: 0; flex-direction: row; gap: 14px; }
+:root main .corp.corp .sys-plans { gap: 0; border-top: 1px solid var(--pl-rule); max-width: none; }
+:root main .corp.corp .sys-plans-solo { max-width: 560px; margin: 0; }
+:root main .corp.corp .sys-plan { position: relative; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 28px 32px 8px 0; text-align: left; align-items: flex-start; }
+:root main .corp.corp .sys-plan + .sys-plan { padding-left: 32px; border-left: 1px solid var(--pl-hair); }
+:root main .corp.corp .sys-plan.lit::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: #1d1d1f; }
+:root main .corp.corp .sys-plan h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+:root main .corp.corp .sys-plan .sys-plan-free, :root main .corp.corp .sys-plan .price-big { font-size: clamp(40px, 3.6vw, 52px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+:root main .corp.corp .sys-plan .checks li { border-top: 1px solid #f0f0f2; padding: 7px 0; font-size: 14px; }
+
+/* Free against Premium: a plain hairline table. */
+:root main .corp.corp .sys-mini { background: none; border-radius: 0; padding: 0; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .sys-mini th, :root main .corp.corp .sys-mini td { padding: 14px 0; border-bottom: 1px solid var(--pl-hair); font-size: 15px; text-align: left; }
+:root main .corp.corp .sys-mini thead th { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; color: #1d1d1f; padding: 20px 0; }
+:root main .corp.corp .sys-mini tbody th { font-weight: 500; color: #4a4d54; width: 44%; }
+
+/* Legal: contents on a hairline list, the text in a reading column. */
+:root main .corp.corp .cl-toc ol { border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .cl-toc li { border-bottom: 1px solid var(--pl-hair); }
+:root main .corp.corp .cl-toc a { display: block; padding: 10px 0; font-size: 14px; color: #4a4d54; text-decoration: none; }
+:root main .corp.corp .cl-toc a:hover { color: #1d1d1f; }
+:root main .corp.corp .cl-text.legal { max-width: 680px; }
+:root main .corp.corp .cl-text.legal h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; padding-top: 28px; border-top: 1px solid var(--pl-hair); }
+
+@media (max-width: 900px) {
+  :root main .corp.corp .pl-facts { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  :root main .corp.corp .pl-facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  :root main .corp.corp .cs-head { flex-direction: column; align-items: flex-start; }
+  :root main .corp.corp .cc { grid-template-columns: 1fr; }
+  :root main .corp.corp .cc-card + .cc-card { padding-left: 0; border-left: 0; border-top: 1px solid var(--pl-hair); }
+  :root main .corp.corp .fr-row { grid-template-columns: 40px 1fr; gap: 8px 18px; }
+  :root main .corp.corp .fr-copy { grid-column: 2; }
+  :root main .corp.corp .sys-plans { grid-template-columns: 1fr; }
+  :root main .corp.corp .sys-plan + .sys-plan { padding-left: 0; border-left: 0; border-top: 1px solid var(--pl-rule); }
+}
+
+/* The pricing hero's wash, in each product's own colour (2026-11-28): the same shape, top to bottom,
+   with the product's bloom where pricing has its blue. */
+:root main .corp .ch-short:not([data-light='neutral']) .ch-block {
+  background:
+    radial-gradient(55% 75% at 50% 58%, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bloom) 34%, var(--tint)) 0%, color-mix(in srgb, var(--bloom) 14%, var(--tint)) 40%, var(--tint) 75%, color-mix(in srgb, var(--tint) 60%, #fff) 100%);
+}
+:root main .corp.corp .cm-card .cs-title { color: #f5f5f7; }
+:root main .corp.corp .cm-card .cs-lede { color: #a1a1a6; }
+:root main .corp.corp .cm-card .cs-label { color: #86868b; }
+
+/* One plan alone (Nomad Office): one full-width row on the rule — who it is for, the price and its
+   verb, then what's in it — instead of a half-empty column (Rami, 2026-11-28). */
+:root main .corp.corp .sys-plans.sys-plans-solo { display: block; max-width: none; margin: 0; }
+:root main .corp.corp .sys-plans-solo .sys-plan {
+  display: grid; width: 100%; max-width: none; padding: 36px 0 8px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-areas: 'name price checks' 'pitch price checks' 'pitch cta checks' 'after after after';
+  column-gap: clamp(32px, 5vw, 96px); row-gap: 10px; align-items: start;
+}
+:root main .corp.corp .sys-plans-solo .sys-plan > h3 { grid-area: name; margin: 0; }
+:root main .corp.corp .sys-plans-solo .sys-plan > .sys-plan-pitch { grid-area: pitch; margin: 0; font-size: 17px; color: #6e6e73; }
+:root main .corp.corp .sys-plans-solo .sys-plan > .price { grid-area: price; margin: 0; }
+:root main .corp.corp .sys-plans-solo .sys-plan > .sys-plan-cta { grid-area: cta; justify-self: start; margin-top: 18px; }
+:root main .corp.corp .sys-plans-solo .sys-plan > .checks { grid-area: checks; margin: 0; border-top: 0; }
+:root main .corp.corp .sys-plans-solo .sys-plan > .checks li:first-child { border-top: 0; padding-top: 0; }
+:root main .corp.corp .sys-plans-solo .sys-plan > :not(h3, .sys-plan-pitch, .price, .sys-plan-cta, .checks) { grid-area: after; }
+:root main .corp.corp .sys-plans-solo .sys-plan .checks li { font-size: 16px; padding: 12px 0; }
+@media (max-width: 900px) {
+  :root main .corp.corp .sys-plans-solo .sys-plan { grid-template-columns: 1fr; grid-template-areas: 'name' 'pitch' 'price' 'cta' 'checks' 'after'; }
+}
+
+/* Facts: the rule runs edge to edge, each fact centred in its column (Rami, 2026-11-28). */
+:root main .corp.corp .pl-facts { max-width: none; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .pl-facts li { border-top: 0; padding: 32px 24px 12px; text-align: center; justify-items: center; }
+:root main .corp.corp .pl-facts li + li { padding-left: 24px; }
+@media (max-width: 900px) {
+  :root main .corp.corp .pl-facts li { padding: 24px 12px 8px; }
+  :root main .corp.corp .pl-facts li:nth-child(n+3) { border-top: 1px solid var(--pl-hair); }
+}
+
+/* MeridianOS on every app page: a full-width black band, its content on the site's margins
+   (Rami, 2026-11-28). */
+:root main .corp.corp .cm { background: #0b0b0d; }
+:root main .corp.corp .cm-card { border-radius: 0; padding: clamp(24px, 3vw, 48px) 0; background: none; }
+
+/* Questions, one layout on every page: the title held on the left, the questions on hairlines on
+   the right, each numbered, its answer under it in the reading measure. */
+:root main .corp.corp .sys-faq { background: #fff; color: #1d1d1f; padding-block: var(--rhythm); }
+:root main .corp.corp .sys-faq .sys-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 5vw, 96px); align-items: start; }
+:root main .corp.corp .sys-faq .sys-faq-title { position: sticky; top: calc(var(--site-bar, 56px) + 72px); margin: 0; text-align: left; color: #1d1d1f; font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+:root main .corp.corp .sys-faq .qa { margin: 0; border-top: 1px solid #d2d2d7; counter-reset: qa; }
+:root main .corp.corp .sys-faq .qa details { border-bottom: 1px solid #e8e8ed; counter-increment: qa; }
+:root main .corp.corp .sys-faq .qa summary { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 12px; padding: 26px 0; color: #1d1d1f; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+:root main .corp.corp .sys-faq .qa summary::before { content: counter(qa, decimal-leading-zero); font-size: 14px; font-weight: 600; color: #86868b; font-variant-numeric: tabular-nums; }
+:root main .corp.corp .sys-faq .qa-caret { align-self: center; color: #86868b; }
+:root main .corp.corp .sys-faq .qa details p { margin: -6px 0 0 56px; padding-bottom: 28px; max-width: 64ch; font-size: 16px; line-height: 1.6; color: #4a4d54; }
+@media (max-width: 900px) {
+  :root main .corp.corp .sys-faq .sys-wrap { grid-template-columns: 1fr; }
+  :root main .corp.corp .sys-faq .sys-faq-title { position: static; }
+  :root main .corp.corp .sys-faq .qa summary { grid-template-columns: 32px 1fr auto; font-size: 17px; }
+  :root main .corp.corp .sys-faq .qa details p { margin-left: 44px; }
+}
+
+/* No small labels over section titles (Rami, 2026-11-28: "remove those little titles"). */
+:root main .corp.corp .cs-label { display: none; }
+
+/* The yearly/monthly switch in a section head: on the right, level with the title's last line. */
+:root main .corp.corp .cs-aside .period-switch { margin: 0; flex-direction: row; align-items: center; gap: 14px; }
+
+/* Questions: the title on its own line, the questions full width under it (Rami, 2026-11-28). */
+:root main .corp.corp .sys-faq .sys-wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+:root main .corp.corp .sys-faq .sys-faq-title { position: static; }
+
+/* Home's suite ledger: the tagline sits where pricing has the price. */
+:root main .corp.corp .home-suite .pl-app { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 0.7fr) 120px; }
+:root main .corp.corp .home-suite .home-suite-line { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+:root main .corp.corp .home-suite-tag { margin-left: 10px; font-size: 12px; font-weight: 600; color: #86868b; letter-spacing: 0; }
+:root main .corp.corp .home-cm-actions { display: flex; align-items: center; gap: 20px; }
+@media (max-width: 900px) { :root main .corp.corp .home-suite .home-suite-line { display: none; } }
+
+/* MeridianOS's hero: the same short hero, in Meridian's black, words in light ink. It runs straight
+   into the black collage below. */
+:root main .corp .ch-short[data-light='ax'] .ch-block { background: radial-gradient(70% 90% at 50% 0%, #2a2a31 0%, rgb(42 42 49 / 0) 75%), #000; }
+:root main .corp .ch-short[data-light='ax'] :is(.ch-eyebrow, .ch-title) { color: #f5f5f7; }
+:root main .corp .ch-short[data-light='ax'] .ch-lede { color: #a1a1a6; }
+:root main .corp .ch-short[data-light='ax'] .nm-btn[data-variant='primary'] { background: #f5f5f7; color: #1d1d1f; }
+:root main .corp.corp .pl-note-foot { margin-top: 24px; text-align: left; }
+:root main .corp.corp .cm-card .home-cm-actions a:not(.nm-btn) { color: #2997ff; }
+/* The hero ends on a fraction of a pixel; overlap the black zone by one so no white seam shows. */
+:root main .corp .ch-short[data-light='ax'] { background: #000; margin-bottom: -1px; position: relative; z-index: 1; }
+
+/* Download: one ledger row per app, as the pricing apps (2026-11-28). */
+:root main .corp.corp .dl-grid { display: block; max-width: none; margin: 0; border-top: 1px solid var(--pl-rule); }
+:root main .corp.corp .dl-tile {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 0.6fr) auto; grid-template-rows: auto auto auto;
+  column-gap: 28px; row-gap: 2px; align-items: center; padding: 26px 0; margin: 0;
+  background: none; border: 0; border-bottom: 1px solid var(--pl-hair); border-radius: 0; box-shadow: none; text-align: left;
+}
+:root main .corp.corp .dl-tile > .icon { grid-row: 1 / 4; grid-column: 1; border-radius: 12px; }
+:root main .corp.corp .dl-tile .dl-tile-name { grid-column: 2; margin: 0; font-size: 19px; font-weight: 650; }
+:root main .corp.corp .dl-tile .dl-tile-what { grid-column: 2; margin: 0; font-size: 15px; color: #4a4d54; }
+:root main .corp.corp .dl-tile .dl-tile-need { grid-column: 2; margin: 0; font-size: 13px; color: #86868b; }
+:root main .corp.corp .dl-tile .dl-tile-meta { grid-column: 3; grid-row: 1 / 4; margin: 0; font-size: 14px; color: #6e6e73; }
+:root main .corp.corp .dl-tile .dl-tile-verbs { grid-column: 4; grid-row: 1 / 3; display: flex; gap: 10px; justify-content: flex-end; margin: 0; }
+:root main .corp.corp .dl-tile .dl-tile-other { grid-column: 4; grid-row: 3; justify-self: end; font-size: 13px; }
+@media (max-width: 900px) {
+  :root main .corp.corp .dl-tile { grid-template-columns: 44px 1fr; }
+  :root main .corp.corp .dl-tile :is(.dl-tile-meta, .dl-tile-verbs, .dl-tile-other) { grid-column: 2; grid-row: auto; justify-self: start; justify-content: flex-start; margin-top: 8px; }
+}
+@media (max-width: 900px) {
+  :root main .corp.corp .home-suite .pl-app { grid-template-columns: 44px minmax(0, 1fr); row-gap: 6px; align-items: start; }
+  :root main .corp.corp .home-suite .pl-app-buy { grid-column: 2; justify-self: start; }
+}
+
+/* Open columns that wrap to a second row: each row starts on the page edge, rows split by a hairline. */
+@media (min-width: 901px) {
+  :root main .corp.corp .cc-3 > .cc-card:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+  :root main .corp.corp .cc-3 > .cc-card:nth-child(n + 4) { border-top: 1px solid var(--pl-hair); }
+  :root main .corp.corp .cc-2 > .cc-card:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  :root main .corp.corp .cc-2 > .cc-card:nth-child(n + 3) { border-top: 1px solid var(--pl-hair); }
+}
+:root main .corp.corp .cc-card { padding-bottom: 32px; }
+:root main .corp.corp .cc-icon { width: 28px; height: 28px; margin-bottom: 18px; color: #1d1d1f; }
+
+/* Footnotes under a section start on the page edge, like everything above them. */
+:root main .corp.corp .sys-foot { max-width: none; margin: 24px 0 0; text-align: left; font-size: 14px; color: #86868b; }
+/* A Pro badge after a row title keeps a little air from the words. */
+:root main .corp.corp .fr-title > *, :root main .corp.corp .cc-title > * { margin-left: 10px; vertical-align: 0.15em; }
+
+/* No scroll-driven arrivals (Rami, 2026-11-28: "cancel the scroll animation"): every section is
+   simply there. MeridianOS's own black zone (.cz) keeps its film. */
+.corp :is(.cs-head, .cc > li, .cf, .sys-period, .sys-plans > *, .plans > *, .sys-mini, .sys-actions, .cm-card, .sys-faq-title, .qa > details, .dl-tile, .sys-foot, .shelf-notes > *),
+.corp .cm-card *,
+.flow *,
+.reveal,
+.hero-media > * {
+  animation: none !important;
+}
+:root main .corp .ch-short .ch-eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+:root main .corp .ch-short .ch-eyebrow .icon { border-radius: 6px; }

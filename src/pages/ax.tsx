@@ -1,13 +1,12 @@
 import { DOWNLOADS_ON } from '../downloads';
 import { Layout } from '../ui/Layout';
-import { PlanCard } from '../ui/blocks';
 import { More } from '../ui/kit';
 import { PeriodSwitch } from '../ui/period';
-import { AX_PLANS } from '../data';
 import { ProBadge } from '@nd/controls/ProBadge';
-import { Band, BandHead, Columns, FAQ, Platforms, type Item } from '../ui/system';
+import { Band, BandHead, FAQ, Platforms, type Item } from '../ui/system';
+import { Cards, Rows, Section } from '../ui/corp';
+import { MeridianPlans } from '../ui/pricelist';
 import { DarkZone } from '../ui/cinema';
-import { Collage } from '../ui/Collage';
 import { Versus } from '../ui/Versus';
 import { MeridianHero } from '../ui/MeridianHero';
 import { useSmoothScroll } from '../ui/smooth';
@@ -82,27 +81,12 @@ export default function AxPage() {
         tone: 'dark',
       }}
     >
-      <div data-light="ax">
+      <div data-light="ax" className="corp ax-corp">
         <MeridianHero />
 
         {/* The black zone (Rami, 2026-10-10): try the real Meridian (TryMeridian), then the
             pictures in a collage for whoever would rather look; then the black ends in a clean cut to white. */}
         <DarkZone>
-          <Collage
-            label="Meridian, close up"
-            items={[
-              { name: 'sq-seek', label: 'Search', title: 'Seek', body: 'One search for everything on your desktop: apps, files, notes, and the web.', alt: 'Seek open over the desktop, finding files and a note for “trip”.' },
-              { name: 'sq-notices', label: 'Notifications', title: 'One calm card', body: 'Downloads, timers and messages arrive the same way, and wait while your pointer is on them.', alt: 'Three notifications under the menu bar.' },
-              { name: 'row-gallery', label: 'Photos', title: 'Gallery', body: 'Your photographs grouped by day, with what happened on this day.', alt: 'Gallery showing photographs grouped by day.' },
-              { name: 'sq-spaces', label: 'Spaces', title: 'Work and home, apart', body: 'Each space keeps its own apps, files, wallpaper and sign-ins.', alt: 'Settings showing three spaces: Personal, Work and Studio.' },
-              { name: 'sq-stack', label: 'Windows', title: 'The Stack', body: 'Every open window at the same size. Pick one, or drop it into a layout.', alt: 'The Stack: Markup, Settings, Gallery and Files side by side.' },
-              { name: 'row-markup', label: 'PDF', title: 'Markup', body: 'Read, mark up, fill in and sign any PDF.', alt: 'Markup with two PDFs.' },
-              { name: 'sq-files', label: 'Files', title: 'In your account', body: 'Desktop, Documents, Downloads, Pictures and Music, the same on every computer.', alt: 'Files open on the Pictures folder over the desktop.' },
-              { name: 'row-settings', label: 'Settings', title: 'Yours, everywhere', body: 'Your space, Focus and appearance follow you to the next computer too.', alt: 'Settings on its Home page.' },
-              { name: 'row-polaris', label: 'Browser', title: 'Polaris, built in', body: 'Each desktop keeps its own sign-ins, so work and home never mix.', alt: 'Polaris Browser on a new tab.' },
-              { name: 'sq-dock', label: 'The dock', title: 'Every Nomad app', body: 'Polaris, Reach, Files, Nomad Office and the rest are there from the first day.', alt: 'The dock with the whole Nomad suite.' },
-            ]}
-          />
           <Versus
             id="vs-title"
             title="Meridian vs Others"
@@ -137,36 +121,22 @@ export default function AxPage() {
           />
         </DarkZone>
 
-        <Band label="more-title">
-          <BandHead id="more-title" title="And so much more." lede="Every Nomad app comes installed. The plan you pick decides how much room you get and which extras switch on." />
-          <Columns items={MORE} cols={3} align="center" />
-          <p className="sys-foot">
+        {/* Below the black zone, the site's one language (Rami, 2026-11-28: "keep this hero the
+            same but change and improve like we did the rest"). */}
+        <Section id="more-title" title="And so much more." lede="Every Nomad app comes installed. The plan you pick decides how much room you get and which extras switch on.">
+          <Rows items={MORE} />
+          <p className="sys-foot pl-note-foot">
             Marked <ProBadge plan="Pro" size="sm" /> are on Meridian Pro and Meridian Ultra.
           </p>
-        </Band>
+        </Section>
 
-        {/* The question a cloud desktop raises: where is it, and who can see it (Rami, 2026-10-11).
-            Every line is what the privacy policy already promises. */}
-        <Band label="private-title">
-          <BandHead id="private-title" title="Private by design." lede="Your files, your sign-ins and what you do on your desktop stay yours. No ads, no selling, no training on your files." />
-          <Columns items={PRIVATE} cols={3} align="center" />
-          <p className="sys-foot">
-            <More href="/privacy">Read how we handle your data</More>
-          </p>
-        </Band>
+        <Section id="private-title" title="Private by design." lede="Your files, your sign-ins and what you do on your desktop stay yours. No ads, no selling, no training on your files." aside={<More href="/privacy">Read how we handle your data</More>}>
+          <Cards items={PRIVATE} cols={3} />
+        </Section>
 
-        <Band id="plans" tone="mist" label="plans-title" className="plans-band">
-          <BandHead id="plans-title" title="Pick the size of your desktop.">
-            <PeriodSwitch />
-          </BandHead>
-          <div className="plans">
-            {AX_PLANS.map((p) => (
-              <PlanCard key={p.id} plan={p} />
-            ))}
-          </div>
-          {/* The footnote's words are gone, its room kept (Rami, 2026-10-18). */}
-          <div className="sys-foot sys-foot-blank" aria-hidden="true" />
-        </Band>
+        <Section id="plans-title" anchor="plans" title="Pick the size of your desktop." aside={<PeriodSwitch />}>
+          <MeridianPlans />
+        </Section>
 
         {DOWNLOADS_ON && (
           <Band label="where-title">
