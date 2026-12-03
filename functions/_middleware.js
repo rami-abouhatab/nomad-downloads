@@ -4,7 +4,7 @@
 // locked file's viewer (/locked), guest links (/g), and the files those need (/assets, /brand, /_s,
 // icons). Whoever opens any page once with ?peek=<PEEK> keeps seeing the real site in that browser
 // for a month (a cookie); ?peek=off ends it. To open the site to everyone, set SITE_ON to true.
-const SITE_ON = false;
+const SITE_ON = true;
 const PEEK = 'qju7sAlGrPGR';
 const OPEN = /^\/(update|dl|locked|g|assets|brand|_s)(\/|$|\.)|^\/(favicon[^/]*|apple-touch-icon\.png|icon-\d+\.png|site\.webmanifest|robots\.txt)$/;
 
