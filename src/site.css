@@ -7937,9 +7937,33 @@ main .sys-cols li > svg {
 :root main .corp .ch-short[data-light='citadel'] { --hero-photo: url('/assets/heroes/citadel.jpg'); }
 :root main .corp .ch-short[data-light='office'] { --hero-photo: url('/assets/heroes/office.jpg'); }
 :root main .corp .ch-short[data-light='polaris'] { --hero-photo: url('/assets/heroes/polaris.jpg'); }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) :is(.ch-eyebrow, .ch-title) { color: #fff; text-shadow: 0 1px 18px rgb(0 0 0 / 0.35); }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) :is(.ch-lede, .ch-note, .ch-note *) { color: rgb(255 255 255 / 0.84); text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) .ch-eyebrow .icon { box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) .nm-btn[data-variant='primary'] { background: #fff; color: #111; }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) .nm-btn:not([data-variant='primary']) { color: #fff; background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.35); }
-:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) .ch-actions a:not(.nm-btn) { color: #fff; }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) :is(.ch-eyebrow, .ch-title) { color: #fff; text-shadow: 0 1px 18px rgb(0 0 0 / 0.35); }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) :is(.ch-lede, .ch-note, .ch-note *) { color: rgb(255 255 255 / 0.84); text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) .ch-eyebrow .icon { box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) .nm-btn[data-variant='primary'] { background: #fff; color: #111; }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) .nm-btn:not([data-variant='primary']) { color: #fff; background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.35); }
+:root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']):not([data-light='citadel']) .ch-actions a:not(.nm-btn) { color: #fff; }
+
+/* 2026-12-07 pass 2: the veil sits where the words are — a soft dark pool behind the copy — and
+   lets the picture breathe at the edges. Reach's night photo is dark already, so it gets almost no
+   veil; Citadel goes back to its colour wash until it has a photo Rami likes. */
+:root main .corp .ch-short:is([data-light='drift'], [data-light='office'], [data-light='polaris']) .ch-block {
+  background:
+    radial-gradient(46% 52% at 50% 52%, rgb(8 9 12 / 0.72) 0%, rgb(8 9 12 / 0.55) 45%, rgb(8 9 12 / 0) 100%),
+    linear-gradient(180deg, rgb(8 9 12 / 0.28) 0%, rgb(8 9 12 / 0.12) 40%, rgb(8 9 12 / 0.32) 100%),
+    var(--hero-photo) center / cover no-repeat,
+    #15171b;
+}
+:root main .corp .ch-short[data-light='reach'] .ch-block {
+  background:
+    radial-gradient(46% 52% at 50% 52%, rgb(8 9 12 / 0.4) 0%, rgb(8 9 12 / 0) 100%),
+    var(--hero-photo) center / cover no-repeat,
+    #15171b;
+  filter: none;
+}
+:root main .corp .ch-short[data-light='reach'] { --hero-photo: url('/assets/heroes/reach.jpg'); }
+:root main .corp .ch-short[data-light='citadel'] .ch-block {
+  background:
+    radial-gradient(55% 75% at 50% 58%, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bloom) 34%, var(--tint)) 0%, color-mix(in srgb, var(--bloom) 14%, var(--tint)) 40%, var(--tint) 75%, color-mix(in srgb, var(--tint) 60%, #fff) 100%);
+}
