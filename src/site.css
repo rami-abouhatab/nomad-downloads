@@ -7932,11 +7932,11 @@ main .sys-cols li > svg {
     var(--hero-photo) center / cover no-repeat,
     #15171b;
 }
-:root main .corp .ch-short[data-light='reach'] { --hero-photo: url('/assets/heroes/reach.jpg'); }
-:root main .corp .ch-short[data-light='drift'] { --hero-photo: url('/assets/heroes/drift.jpg'); }
-:root main .corp .ch-short[data-light='citadel'] { --hero-photo: url('/assets/heroes/citadel.jpg'); }
-:root main .corp .ch-short[data-light='office'] { --hero-photo: url('/assets/heroes/office.jpg'); }
-:root main .corp .ch-short[data-light='polaris'] { --hero-photo: url('/assets/heroes/polaris.jpg'); }
+:root main .corp .ch-short[data-light='reach'] { --hero-photo: url('/assets/heroes/reach-2.jpg'); }
+:root main .corp .ch-short[data-light='drift'] { --hero-photo: url('/assets/heroes/drift-2.jpg'); }
+:root main .corp .ch-short[data-light='citadel'] { --hero-photo: url('/assets/heroes/citadel-2.jpg'); }
+:root main .corp .ch-short[data-light='office'] { --hero-photo: url('/assets/heroes/office-2.jpg'); }
+:root main .corp .ch-short[data-light='polaris'] { --hero-photo: url('/assets/heroes/polaris-2.jpg'); }
 :root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) :is(.ch-eyebrow, .ch-title) { color: #fff; text-shadow: 0 1px 18px rgb(0 0 0 / 0.35); }
 :root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) :is(.ch-lede, .ch-note, .ch-note *) { color: rgb(255 255 255 / 0.84); text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
 :root main .corp .ch-short:not([data-light='neutral']):not([data-light='ax']) .ch-eyebrow .icon { box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
@@ -7961,12 +7961,12 @@ main .sys-cols li > svg {
     #15171b;
   filter: none;
 }
-:root main .corp .ch-short[data-light='reach'] { --hero-photo: url('/assets/heroes/reach.jpg'); }
+:root main .corp .ch-short[data-light='reach'] { --hero-photo: url('/assets/heroes/reach-2.jpg'); }
 
 
 /* Citadel: a real citadel at blue hour (Rami, 2026-12-07), Carcassonne by Tournasol7, CC BY-SA 4.0 —
    credited in the corner as the licence asks. */
-:root main .corp .ch-short[data-light='citadel'] { --hero-photo: url('/assets/heroes/citadel.jpg'); }
+:root main .corp .ch-short[data-light='citadel'] { --hero-photo: url('/assets/heroes/citadel-2.jpg'); }
 :root main .corp .ch-short[data-light='citadel'] .ch-block {
   position: relative;
   background:
