@@ -40,7 +40,7 @@ export default function DriftPage() {
               <More href="#premium">Drift Premium</More>
             </>
           }
-          note="Opens drift.nomad.ax in your browser."
+          note="Free for everyone with a Nomad account."
           facts={[
             { value: 'Free', label: 'With your free Nomad account' },
             { value: '2 GB per link', label: '10 GB with Drift Premium' },
